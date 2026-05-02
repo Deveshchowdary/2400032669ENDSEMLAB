@@ -1,0 +1,32 @@
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- JDBC Database connection settings -->
+        <property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <!-- Replace 'fsadendexam' with your database name as requested -->
+        <property name="connection.url">jdbc:mysql://localhost:3306/fsadendexam?createDatabaseIfNotExist=true&amp;useSSL=false</property>
+        <property name="connection.username">root</property>
+        <!-- Add your database password here -->
+        <property name="connection.password">root</property> 
+
+        <!-- JDBC connection pool (use the built-in) -->
+        <property name="connection.pool_size">1</property>
+
+        <!-- SQL dialect -->
+        <property name="dialect">org.hibernate.dialect.MySQL8Dialect</property>
+
+        <!-- Echo all executed SQL to stdout -->
+        <property name="show_sql">true</property>
+        <!-- Format SQL for better readability -->
+        <property name="format_sql">true</property>
+
+        <!-- Drop and re-create the database schema on startup for fresh testing -->
+        <!-- In a real app, use 'update' or 'validate' -->
+        <property name="hbm2ddl.auto">update</property>
+
+        <!-- Names the annotated entity class -->
+        <mapping class="com.klef.fsad.exam.Ticket"/>
+    </session-factory>
+</hibernate-configuration>
